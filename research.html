@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <title>研究 - 孙志豪</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css"><script defer src="language.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="province-map.css">
+    <script defer src="language.js"></script>
+    <script defer src="province-shapes.js"></script>
+    <script defer src="province-map.js"></script>
 </head>
 <body>
     <nav>
@@ -16,7 +20,9 @@
         <a href="contact.html">联系方式</a>
     </nav>
 
-    <div class="container"><h1>研究</h1>
+    <main class="container">
+    <a class="atlas-jump" href="#provincial-data"><span lang="zh-CN">查看交互地图 ↓</span><span lang="en">Explore map ↓</span></a>
+    <div data-page-copy><h1>研究</h1>
 
     <h2>研究兴趣</h2>
     <p>我的主要研究领域是宏观经济学、中国经济和空间模型。</p>
@@ -33,5 +39,108 @@
         <li>区域协调发展与城市群研究</li>
     </ul>
 
-    </div></body>
+    </div>
+
+    <section id="provincial-data" class="atlas" aria-labelledby="atlas-heading">
+        <noscript>
+            <label class="atlas-static"><input id="atlas-english" type="checkbox"> English · 数据表与来源 / Table and sources</label>
+        </noscript>
+        <h2 id="atlas-heading"><span lang="zh-CN">预期寿命与人均 GDP</span><span lang="en">Life expectancy and GDP per capita</span> <span class="atlas-year">2020</span></h2>
+        <p><span lang="zh-CN">海南和新疆的人均 GDP 只相差 813 元，出生时预期寿命却相差 3.40 岁。换两个地区，差距会有多大？</span><span lang="en">In 2020, Hainan and Xinjiang differed by just 813 yuan in GDP per capita, but by 3.40 years in life expectancy at birth. How do other regions compare?</span></p>
+        <div id="atlas-interactive" hidden>
+            <fieldset class="atlas-switch">
+                <legend class="atlas-sr"><span lang="zh-CN">地图指标</span><span lang="en">Map indicator</span></legend>
+                <label><input type="radio" name="atlas-metric" value="life" checked><span><span lang="zh-CN">出生时预期寿命</span><span lang="en">Life expectancy at birth</span></span></label>
+                <label><input type="radio" name="atlas-metric" value="gdp"><span><span lang="zh-CN">人均 GDP</span><span lang="en">GDP per capita</span></span></label>
+            </fieldset>
+            <div class="atlas-layout">
+                <figure class="atlas-figure">
+                    <svg id="atlas-map" viewBox="0 0 1280 1050" role="group" aria-labelledby="atlas-map-title" aria-describedby="atlas-help">
+                        <title id="atlas-map-title"></title>
+                        <rect x="32" y="700" width="205" height="275" fill="none" stroke="#91ada8" stroke-width="2"/>
+                        <g id="atlas-regions"></g>
+                        <path id="atlas-offshore" fill="none" stroke="#476569" stroke-width="2.8" pointer-events="none"/>
+                        <text id="atlas-inset" x="134.5" y="1012" text-anchor="middle" fill="#445f5c" font-size="31"></text>
+                        <g id="atlas-annotations" pointer-events="none" aria-hidden="true"></g>
+                    </svg>
+                    <figcaption>
+                        <div class="atlas-scale" id="atlas-scale" aria-hidden="true"></div>
+                        <div id="atlas-legend"></div>
+                    </figcaption>
+                </figure>
+                <div class="atlas-comparison">
+                    <div class="atlas-choices">
+                        <label><span class="atlas-a" aria-hidden="true">A</span><span lang="zh-CN">查看地区</span><span lang="en">Region</span><select id="atlas-a"></select></label>
+                        <label><span class="atlas-b" aria-hidden="true">B</span><span lang="zh-CN">比较地区</span><span lang="en">Compare with</span><select id="atlas-b"></select></label>
+                    </div>
+                    <div id="atlas-results" aria-live="polite" aria-atomic="true"></div>
+                    <p id="atlas-help"><span lang="zh-CN">悬停可预览，点击或轻触选定 A。也可用下拉框选两地，或在地图上按方向键浏览，按回车或空格选定。</span><span lang="en">Hover to preview, or tap or click to set A. Use the menus for either region. On the map, use arrow keys to browse and Enter or Space to select.</span></p>
+                </div>
+            </div>
+        </div>
+        <p class="atlas-note"><span lang="zh-CN">2020 年，覆盖内地 31 省区市及港澳台。两项指标均为 34/34，均无缺失。寿命为男女合计，人均 GDP 按当年价格计算。港澳台数据另取来源，比较时需留意口径差异。</span><span lang="en">2020 · 31 mainland regions plus Hong Kong, Macao and Taiwan. Both indicators cover 34 of 34 regions with no missing values. Life expectancy is for both sexes. GDP is at current prices. Sources and methods differ for Hong Kong, Macao and Taiwan.</span></p>
+        <details id="atlas-table" open>
+            <summary><span lang="zh-CN">分省数据表（34 个地区）</span><span lang="en">Data table · 34 regions</span></summary>
+            <p><span lang="zh-CN">点击内地地区名，可在中商产业研究院分省年度数据中核对 2020 年数值。港澳台来源见下方。</span><span lang="en">Mainland region names link to the ASKCI annual series. See the sources below for Hong Kong, Macao and Taiwan.</span></p>
+            <table>
+                <caption><span lang="zh-CN">2020 年分省数据</span><span lang="en">Provincial data for 2020</span></caption>
+                <thead><tr><th scope="col"><span lang="zh-CN">地区</span><span lang="en">Region</span></th><th scope="col"><span lang="zh-CN">出生时预期寿命（岁）</span><span lang="en">Life expectancy at birth (years)</span></th><th scope="col"><span lang="zh-CN">人均 GDP（人民币元）</span><span lang="en">GDP per capita (CNY)</span></th></tr></thead>
+                <tbody>
+                    <tr data-code="110000"><th scope="row"><a href="https://s.askci.com/data/area/110000/"><span lang="zh-CN">北京</span><span lang="en">Beijing</span></a></th><td>82.49</td><td>175,856</td></tr>
+                    <tr data-code="120000"><th scope="row"><a href="https://s.askci.com/data/area/120000/"><span lang="zh-CN">天津</span><span lang="en">Tianjin</span></a></th><td>81.30</td><td>102,675</td></tr>
+                    <tr data-code="130000"><th scope="row"><a href="https://s.askci.com/data/area/130000/"><span lang="zh-CN">河北</span><span lang="en">Hebei</span></a></th><td>77.75</td><td>49,388</td></tr>
+                    <tr data-code="140000"><th scope="row"><a href="https://s.askci.com/data/area/140000/"><span lang="zh-CN">山西</span><span lang="en">Shanxi</span></a></th><td>77.91</td><td>52,105</td></tr>
+                    <tr data-code="150000"><th scope="row"><a href="https://s.askci.com/data/area/150000/"><span lang="zh-CN">内蒙古</span><span lang="en">Inner Mongolia</span></a></th><td>77.56</td><td>73,156</td></tr>
+                    <tr data-code="210000"><th scope="row"><a href="https://s.askci.com/data/area/210000/"><span lang="zh-CN">辽宁</span><span lang="en">Liaoning</span></a></th><td>78.68</td><td>60,570</td></tr>
+                    <tr data-code="220000"><th scope="row"><a href="https://s.askci.com/data/area/220000/"><span lang="zh-CN">吉林</span><span lang="en">Jilin</span></a></th><td>78.41</td><td>51,576</td></tr>
+                    <tr data-code="230000"><th scope="row"><a href="https://s.askci.com/data/area/230000/"><span lang="zh-CN">黑龙江</span><span lang="en">Heilongjiang</span></a></th><td>78.25</td><td>43,573</td></tr>
+                    <tr data-code="310000"><th scope="row"><a href="https://s.askci.com/data/area/310000/"><span lang="zh-CN">上海</span><span lang="en">Shanghai</span></a></th><td>82.55</td><td>167,454</td></tr>
+                    <tr data-code="320000"><th scope="row"><a href="https://s.askci.com/data/area/320000/"><span lang="zh-CN">江苏</span><span lang="en">Jiangsu</span></a></th><td>79.32</td><td>123,411</td></tr>
+                    <tr data-code="330000"><th scope="row"><a href="https://s.askci.com/data/area/330000/"><span lang="zh-CN">浙江</span><span lang="en">Zhejiang</span></a></th><td>80.19</td><td>104,593</td></tr>
+                    <tr data-code="340000"><th scope="row"><a href="https://s.askci.com/data/area/340000/"><span lang="zh-CN">安徽</span><span lang="en">Anhui</span></a></th><td>77.96</td><td>63,341</td></tr>
+                    <tr data-code="350000"><th scope="row"><a href="https://s.askci.com/data/area/350000/"><span lang="zh-CN">福建</span><span lang="en">Fujian</span></a></th><td>78.49</td><td>105,283</td></tr>
+                    <tr data-code="360000"><th scope="row"><a href="https://s.askci.com/data/area/360000/"><span lang="zh-CN">江西</span><span lang="en">Jiangxi</span></a></th><td>77.64</td><td>57,167</td></tr>
+                    <tr data-code="370000"><th scope="row"><a href="https://s.askci.com/data/area/370000/"><span lang="zh-CN">山东</span><span lang="en">Shandong</span></a></th><td>79.18</td><td>73,362</td></tr>
+                    <tr data-code="410000"><th scope="row"><a href="https://s.askci.com/data/area/410000/"><span lang="zh-CN">河南</span><span lang="en">Henan</span></a></th><td>77.60</td><td>54,592</td></tr>
+                    <tr data-code="420000"><th scope="row"><a href="https://s.askci.com/data/area/420000/"><span lang="zh-CN">湖北</span><span lang="en">Hubei</span></a></th><td>78.00</td><td>73,711</td></tr>
+                    <tr data-code="430000"><th scope="row"><a href="https://s.askci.com/data/area/430000/"><span lang="zh-CN">湖南</span><span lang="en">Hunan</span></a></th><td>77.88</td><td>62,768</td></tr>
+                    <tr data-code="440000"><th scope="row"><a href="https://s.askci.com/data/area/440000/"><span lang="zh-CN">广东</span><span lang="en">Guangdong</span></a></th><td>79.31</td><td>90,558</td></tr>
+                    <tr data-code="450000"><th scope="row"><a href="https://s.askci.com/data/area/450000/"><span lang="zh-CN">广西</span><span lang="en">Guangxi</span></a></th><td>78.06</td><td>44,497</td></tr>
+                    <tr data-code="460000"><th scope="row"><a href="https://s.askci.com/data/area/460000/"><span lang="zh-CN">海南</span><span lang="en">Hainan</span></a></th><td>79.05</td><td>56,211</td></tr>
+                    <tr data-code="500000"><th scope="row"><a href="https://s.askci.com/data/area/500000/"><span lang="zh-CN">重庆</span><span lang="en">Chongqing</span></a></th><td>78.56</td><td>78,656</td></tr>
+                    <tr data-code="510000"><th scope="row"><a href="https://s.askci.com/data/area/510000/"><span lang="zh-CN">四川</span><span lang="en">Sichuan</span></a></th><td>77.79</td><td>59,138</td></tr>
+                    <tr data-code="520000"><th scope="row"><a href="https://s.askci.com/data/area/520000/"><span lang="zh-CN">贵州</span><span lang="en">Guizhou</span></a></th><td>75.20</td><td>47,517</td></tr>
+                    <tr data-code="530000"><th scope="row"><a href="https://s.askci.com/data/area/530000/"><span lang="zh-CN">云南</span><span lang="en">Yunnan</span></a></th><td>74.02</td><td>53,443</td></tr>
+                    <tr data-code="540000"><th scope="row"><a href="https://s.askci.com/data/area/540000/"><span lang="zh-CN">西藏</span><span lang="en">Tibet</span></a></th><td>72.19</td><td>53,825</td></tr>
+                    <tr data-code="610000"><th scope="row"><a href="https://s.askci.com/data/area/610000/"><span lang="zh-CN">陕西</span><span lang="en">Shaanxi</span></a></th><td>77.80</td><td>66,583</td></tr>
+                    <tr data-code="620000"><th scope="row"><a href="https://s.askci.com/data/area/620000/"><span lang="zh-CN">甘肃</span><span lang="en">Gansu</span></a></th><td>75.64</td><td>37,218</td></tr>
+                    <tr data-code="630000"><th scope="row"><a href="https://s.askci.com/data/area/630000/"><span lang="zh-CN">青海</span><span lang="en">Qinghai</span></a></th><td>73.96</td><td>52,081</td></tr>
+                    <tr data-code="640000"><th scope="row"><a href="https://s.askci.com/data/area/640000/"><span lang="zh-CN">宁夏</span><span lang="en">Ningxia</span></a></th><td>76.58</td><td>56,136</td></tr>
+                    <tr data-code="650000"><th scope="row"><a href="https://s.askci.com/data/area/650000/"><span lang="zh-CN">新疆</span><span lang="en">Xinjiang</span></a></th><td>75.65</td><td>55,398</td></tr>
+                    <tr data-code="710000"><th scope="row"><span lang="zh-CN">台湾</span><span lang="en">Taiwan</span></th><td>81.32</td><td>197,990</td></tr>
+                    <tr data-code="810000"><th scope="row"><span lang="zh-CN">香港</span><span lang="en">Hong Kong</span></th><td>85.50</td><td>318,039</td></tr>
+                    <tr data-code="820000"><th scope="row"><span lang="zh-CN">澳门</span><span lang="en">Macao</span></th><td>84.13</td><td>256,563</td></tr>
+                </tbody>
+            </table>
+        </details>
+        <details id="atlas-sources">
+            <summary><span lang="zh-CN">数据来源、换算方法与地图</span><span lang="en">Sources, conversions and map</span></summary>
+            <ul lang="zh-CN">
+                <li><strong>内地 31 省区市。</strong>出生时预期寿命取自<a href="https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202305/49beded3bd984669bfe9089c6f231cf5/files/1740022550235_90098.pdf#page=231">国家卫健委《2022 中国卫生健康统计年鉴》表 9-2-2</a>，采用第七次全国人口普查的男女合计值。人均 GDP 取自<a href="https://data.stats.gov.cn/">国家统计局分省年度数据</a>的“人均地区生产总值”，采用现价修订值。两项数据均可在上表的地区链接中逐行核对。</li>
+                <li><strong>香港、澳门。</strong>寿命采用世界银行的出生时预期寿命（男女合计），经 FRED 查询<a href="https://fred.stlouisfed.org/series/SPDYNLE00INHKG">香港</a>和<a href="https://fred.stlouisfed.org/series/SPDYNLE00INMAC">澳门</a>。人均 GDP 分别为 46,110 美元和 37,197 美元，见<a href="https://www.hkma.gov.hk/media/chi/publications-and-research/annual-report/2024/C20_Annex.pdf#page=7">香港金管局 2024 年报附录第 7 页</a>及<a href="https://yearbook.gcs.gov.mo/books?lang=zh-hant">《澳门年鉴 2025》附录二十四</a>的 2020 年栏。</li>
+                <li><strong>台湾。</strong>寿命采用<a href="https://ws.moi.gov.tw/Download.ashx?icon=.pdf&amp;n=MTA55bm05YWo5ZyLd2ViLnBkZg%3D%3D&amp;u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDY2Ni83ODkwMTcwMC04NzY3LTRhN2QtYTY2ZC1kMTQ1NzNiMWRiZjMucGRm#page=1">2020 年简易生命表</a>全体零岁平均余命。人均 GDP 为 28,705 美元，见<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/234333/%E9%99%84%E9%8C%84%E4%B8%89.pdf#page=2">主计部门修订表第 2 页</a>的 109 年栏。</li>
+                <li><strong>折算方法。</strong>港澳台的现价美元金额按<a href="https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901004.html">国家统计局公布的年平均汇率</a>（1 美元兑 6.8974 元人民币）折算，四舍五入至元。各地数据未按购买力平价调整，统计口径存在差异。</li>
+                <li><strong>地图。</strong>据<a href="https://github.com/JayMuShui/chinese-global-compliant-geodata/blob/3cf3485789876c37be6193bf2848cf9aaa40f758/src/geojson/countries/as/chn/global/README.md">上游说明</a>，天地图行政区划数据更新于 2024 年 5 月。采用 GIStudio 整理的<a href="https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/data/china_provinces.geojson">省级区划</a>与<a href="https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/data/china_boundary_lines.geojson">境界线</a>，经阿尔伯斯等积投影和简化后用于统计示意。南海诸岛另设插图。<a href="map-credits.txt">来源及许可说明</a></li>
+            </ul>
+            <ul lang="en">
+                <li><strong>31 mainland regions.</strong> Life expectancy at birth for both sexes is from the 2020 census, reported in the <a href="https://www.nhc.gov.cn/mohwsbwstjxxzx/tjtjnj/202305/49beded3bd984669bfe9089c6f231cf5/files/1740022550235_90098.pdf#page=231">China Health Statistics Yearbook 2022, table 9-2-2</a>. Revised GDP per capita at current prices comes from the <a href="https://data.stats.gov.cn/">National Bureau of Statistics regional annual series</a>. The region links in the table show both indicators.</li>
+                <li><strong>Hong Kong and Macao.</strong> World Bank life expectancy at birth for both sexes via FRED for <a href="https://fred.stlouisfed.org/series/SPDYNLE00INHKG">Hong Kong</a> and <a href="https://fred.stlouisfed.org/series/SPDYNLE00INMAC">Macao</a>. GDP per capita was US$46,110 and US$37,197, respectively. See the 2020 columns of the <a href="https://www.hkma.gov.hk/media/chi/publications-and-research/annual-report/2024/C20_Annex.pdf#page=7">HKMA 2024 Annual Report annex, p. 7</a> and the <a href="https://yearbook.gcs.gov.mo/books?lang=en">Macao Yearbook 2025, Appendix 24</a>.</li>
+                <li><strong>Taiwan.</strong> Life expectancy at age zero for both sexes comes from the <a href="https://ws.moi.gov.tw/Download.ashx?icon=.pdf&amp;n=MTA55bm05YWo5ZyLd2ViLnBkZg%3D%3D&amp;u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNDY2Ni83ODkwMTcwMC04NzY3LTRhN2QtYTY2ZC1kMTQ1NzNiMWRiZjMucGRm#page=1">2020 life table</a>. GDP per capita was US$28,705 in the <a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/11025/234333/%E9%99%84%E9%8C%84%E4%B8%89.pdf#page=2">revised national accounts, p. 2</a>, year 109 (2020).</li>
+                <li><strong>Currency.</strong> Current US dollars for Hong Kong, Macao and Taiwan are converted at the <a href="https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901004.html">NBS annual average</a> of 6.8974 yuan per dollar and rounded to the nearest yuan. No purchasing power adjustment is applied. Statistical methods vary by source.</li>
+                <li><strong>Map.</strong> The <a href="https://github.com/JayMuShui/chinese-global-compliant-geodata/blob/3cf3485789876c37be6193bf2848cf9aaa40f758/src/geojson/countries/as/chn/global/README.md">source notes</a> date the Tianditu boundaries to May 2024. GIStudio’s <a href="https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/data/china_provinces.geojson">polygons</a> and <a href="https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/data/china_boundary_lines.geojson">boundary lines</a> are simplified for display in an Albers equal-area projection with a separate South China Sea inset. <a href="map-credits.txt">Map credits and license notices</a></li>
+            </ul>
+        </details>
+    </section>
+    </main>
+</body>
 </html>

@@ -5,7 +5,8 @@ pages["research.html"] = {title: "Research | Sun Zhihao", content: `<h1>Research
 pages["teaching.html"] = {title: "Teaching | Sun Zhihao", content: `<h1>Teaching</h1><p>I have served as a teaching assistant for the following courses at the School of Economics, Shanghai University of Finance and Economics:</p><ul><li><strong>Intermediate Macroeconomics</strong></li><li><strong>Intermediate Microeconomics</strong></li><li><strong>Game Theory and Information Economics</strong></li></ul><h2>Teaching Philosophy</h2><p>As a teaching assistant, I aim to help students develop a deeper understanding of economic principles and strengthen their problem-solving skills through practical exercises. I encourage students to ask questions and think critically.</p>`};
 pages["cv.html"] = {title: "CV | Sun Zhihao", content: `<h1>Curriculum Vitae</h1><p><a href="SunZhihao_CV_Demo.pdf">View the demonstration CV (PDF)</a></p><p>This is a demonstration CV. Please verify and supplement the details.</p>`};
 pages["contact.html"] = {title: "Contact | Sun Zhihao", content: `<h1>Contact</h1><p>If you have questions or would like to collaborate, please contact me:</p><ul><li><strong>Email:</strong> <a href="mailto:zhihao.sun@mail.sufe.edu.cn">zhihao.sun@mail.sufe.edu.cn</a></li><li><strong>Address:</strong> School of Economics, Shanghai University of Finance and Economics</li></ul>`};
-const container = document.querySelector(".container");
+// Keep standalone research tools mounted when changing the page language.
+const container = document.querySelector("[data-page-copy]") || document.querySelector(".container");
 const nav = document.querySelector("nav");
 const links = Array.from(nav.querySelectorAll("a"));
 const chineseLinks = links.map(link => link.textContent);

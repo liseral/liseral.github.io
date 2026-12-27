@@ -1,0 +1,65 @@
+Map data and processing / 地图来源与处理
+
+Upstream data notes, May 2024 update (as reported by the packager)
+https://github.com/JayMuShui/chinese-global-compliant-geodata/blob/3cf3485789876c37be6193bf2848cf9aaa40f758/src/geojson/countries/as/chn/global/README.md
+Provincial polygons and boundary lines, redistributed by GIStudio
+https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/SOURCES.md
+https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/data/china_provinces.geojson
+https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/demo/data/china_boundary_lines.geojson
+
+Statistics refer to 2020. Map geometry is a later illustrative reference.
+Albers equal-area conic, WGS84, central meridian 105 E, standard parallels
+25 N and 47 N. Simplified for screen display. The South China Sea inset
+uses a separate scale. These licenses cover the two source repositories.
+The underlying Tianditu data may have separate terms.
+
+统计数据为 2020 年。示意底图使用较晚版本的省界。采用阿尔伯斯等积圆锥投影，
+按显示比例简化，南海诸岛另设插图。以下为两个整理仓库的许可，
+底层天地图数据可能有单独的使用条款。
+
+https://github.com/GIStudio/SpatialHarness/blob/7c0f2f84ac8ba7a00fd09511988c5b1f4562546f/LICENSE
+MIT License
+
+Copyright (c) 2025 GIStudio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+https://github.com/JayMuShui/chinese-global-compliant-geodata/blob/3cf3485789876c37be6193bf2848cf9aaa40f758/LICENSE
+MIT License
+
+Copyright (c) 2025 JayMuShui
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
